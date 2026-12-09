@@ -1,11 +1,11 @@
 # ATOL Time Sync
 
-Android pilot app for setting an ATOL 22F cash register clock from Internet NTP time.
+Android app for setting an ATOL 22F cash register clock from Internet time.
 
 ## Download
 
-[Download APK](https://github.com/sickkkkid/atol-time-sync-download/releases/latest/download/ATOL-Time-Sync-pilot.apk)
+[Download the latest APK](https://github.com/sickkkkid/atol-time-sync-download/releases/latest/download/ATOL-Time-Sync-pilot.apk)
 
-Requires Internet access to UDP port 123 for NTP. The tablet timezone must match the store; Android's 06:00 alarm still follows the tablet clock. The app does not change the register while a shift is open.
+The app uses Internet NTP time and sets the register to Moscow time (UTC+3), regardless of the tablet timezone. It needs Internet access to UDP port 123. It leaves the register unchanged while a shift is open or when Internet time is unavailable. The daily 06:00 run still follows the tablet clock and timezone.
 
-Test at one location before wider rollout.
+Fixed Moscow time can be wrong for fiscal receipts at locations in other timezones. Use only where UTC+3 is intended. Verify at one location before wider rollout.

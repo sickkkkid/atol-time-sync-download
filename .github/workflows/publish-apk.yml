@@ -16,11 +16,11 @@ jobs:
       - name: Reassemble and verify signed APK
         run: |
           cat payload/part-*.bin > ATOL-Time-Sync-pilot.apk
-          echo "6E74529A98ECC02086E4A89AA483B59C07A6C3874ECE465391BC4EDF171F713D  ATOL-Time-Sync-pilot.apk" | sha256sum --check -
+          echo "4486E2F39A4FC7DF6D811F2E57A1100298D74B5FDD4C429DD9FC23BD498C6A55  ATOL-Time-Sync-pilot.apk" | sha256sum --check -
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.2.0 ATOL-Time-Sync-pilot.apk \
-            --title "ATOL Time Sync 0.2.0" \
-            --notes "Signed Android APK for ATOL 22F. Internet time via NTP (UDP port 123)."
+          gh release create v0.3.0 ATOL-Time-Sync-pilot.apk \
+            --title "ATOL Time Sync 0.3.0 (Moscow UTC+3)" \
+            --notes "Signed Android APK. Sets the ATOL clock to Moscow time (UTC+3) from Internet NTP. Requires UDP port 123. Skips when a shift is open. Verify on one location before wider rollout."
